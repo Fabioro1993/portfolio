@@ -17,7 +17,7 @@ El sitio queda en `http://localhost:3000`.
 
 ```bash
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 npm run build
 ```
 
@@ -25,7 +25,8 @@ npm run build
 
 - `src/data/profile.ts`: perfil, stack, open source y contacto.
 - `src/data/case-studies.ts`: dominios y casos de estudio.
+- `public/diagrams/`: diagramas de arquitectura, uno por caso en `es/` y `en/`.
 
 ## Despliegue
 
-Fuera de Vercel, define `SITE_URL` (por ejemplo, `https://midominio.com`) antes del build para que los metadatos usen la URL pública.
+Fuera de Vercel, define `NEXT_PUBLIC_SITE_URL` (por ejemplo, `https://midominio.com`) antes del build para que los metadatos usen la URL pública.

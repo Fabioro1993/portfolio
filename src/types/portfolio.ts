@@ -16,6 +16,15 @@ export interface Domain {
   label: LocalizedText;
 }
 
+export interface Diagram {
+  /** Ruta dentro de public/ para cada idioma; ambas versiones miden lo mismo. */
+  src: LocalizedText;
+  width: number;
+  height: number;
+  /** Explica el flujo; se muestra aunque el SVG no cargue. */
+  description: LocalizedText;
+}
+
 export interface CaseStudy {
   /** Segmento de URL: /projects/[slug] */
   slug: string;
@@ -31,8 +40,7 @@ export interface CaseStudy {
   problem: LocalizedText;
   solution: LocalizedText;
   results: LocalizedText[];
-  /** Definición Mermaid de la arquitectura (opcional). */
-  diagram?: string;
+  diagram?: Diagram;
   links?: ExternalLink[];
 }
 

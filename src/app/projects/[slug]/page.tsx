@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { T } from "@/components/LocaleProvider";
-import { MermaidDiagram } from "@/components/MermaidDiagram";
 import { OutboundLink } from "@/components/OutboundLink";
 import { caseStudies, getCaseStudy } from "@/data/case-studies";
+import { ogImage } from "@/data/site";
 
 type Props = PageProps<"/projects/[slug]">;
+
+// Los slugs que no están en generateStaticParams responden 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return caseStudies.map(({ slug }) => ({ slug }));
@@ -24,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       title: caseStudy.title.es,
       description: caseStudy.summary.es,
+      images: [ogImage],
     },
   };
 }
@@ -34,10 +38,7 @@ export default function ProjectPage({ params }: Props) {
       <Link href="/#proyectos" className="text-sm hover:underline">
         ← <T text={{ es: "Volver a proyectos", en: "Back to projects" }} />
       </Link>
-      {/* params se lee dentro de Suspense para que el resto se pueda precargar. */}
-      <Suspense fallback={<div className="min-h-screen" />}>
-        <CaseStudyDetail params={params} />
-      </Suspense>
+      <CaseStudyDetail params={params} />
     </main>
   );
 }
@@ -100,7 +101,10 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
           <h2 className={headingClass}>
             <T text={{ es: "Arquitectura", en: "Architecture" }} />
           </h2>
-          <MermaidDiagram chart={caseStudy.diagram} />
+          <ArchitectureDiagram
+            title={caseStudy.title}
+            diagram={caseStudy.diagram}
+          />
         </section>
       )}
 

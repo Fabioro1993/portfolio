@@ -56,8 +56,8 @@ export const caseStudies: CaseStudy[] = [
       en: "Power plant operational data was scattered across the APIs of the CEN (Chile's national grid coordinator), daily Excel files, and emails, with no unified view per role.",
     },
     solution: {
-      es: "API modular en Laravel 12 y SPA en React 18/Vite 5, con colas, scheduler y reprocesamiento intradiario por columna afectada y fila ancla.",
-      en: "A modular Laravel 12 API and a React 18/Vite 5 SPA, with queues, a scheduler, and intraday reprocessing by affected column and anchor row.",
+      es: "API modular en Laravel 12 y SPA en React 18/Vite 5, con colas, scheduler y reprocesamiento intradiario por columna afectada y columna ancla.",
+      en: "A modular Laravel 12 API and a React 18/Vite 5 SPA, with queues, a scheduler, and intraday reprocessing by affected column and anchor column.",
     },
     results: [
       {
@@ -69,6 +69,18 @@ export const caseStudies: CaseStudy[] = [
         en: "An estimated 14 hours of manual work saved per week.",
       },
     ],
+    diagram: {
+      src: {
+        es: "/diagrams/es/energy.svg",
+        en: "/diagrams/en/energy.svg",
+      },
+      width: 360,
+      height: 428,
+      description: {
+        es: "Los datos del CEN entran por tareas programadas y los Excels PGR/PO por una cola que reprocesa solo las columnas que cambian. Todo queda en MySQL y llega por la API a una vista según el rol.",
+        en: "CEN data enters through scheduled jobs, and PGR/PO Excel files through a queue that reprocesses only the columns that change. Everything is stored in MySQL and reaches a role-based view through the API.",
+      },
+    },
   },
   {
     slug: "orders-backoffice",
@@ -100,8 +112,8 @@ export const caseStudies: CaseStudy[] = [
       en: "Equipment rental, sales, repairs, and serial-number traceability were handled in scattered ways, disconnected from Softland ERP.",
     },
     solution: {
-      es: "Plataforma en Laravel con servicios, mappers y estrategias para Softland, webhooks, facturación en cola, Azure SSO y un motor de prorrateo UF/CLP por cohortes.",
-      en: "A Laravel platform with services, mappers, and strategies for Softland, webhooks, queued invoicing, Azure SSO, and a cohort-based proration engine for UF (Chile's inflation-indexed unit) and CLP.",
+      es: "Plataforma en Laravel con servicios, mappers y estrategias para Softland, webhooks, facturación en cola, Azure SSO y un motor de prorrateo UF/CLP por días facturables.",
+      en: "A Laravel platform with services, mappers, and strategies for Softland, webhooks, queued invoicing, Azure SSO, and a proration engine based on billable days for UF (Chile's inflation-indexed unit) and CLP.",
     },
     results: [
       {
@@ -113,6 +125,18 @@ export const caseStudies: CaseStudy[] = [
         en: "Personal contribution of around 780 commits.",
       },
     ],
+    diagram: {
+      src: {
+        es: "/diagrams/es/orders-backoffice.svg",
+        en: "/diagrams/en/orders-backoffice.svg",
+      },
+      width: 360,
+      height: 412,
+      description: {
+        es: "El backoffice calcula el prorrateo del arriendo por días facturables y emite las facturas por cola a Softland. La capa de integración también recibe cambios desde Softland por webhooks.",
+        en: "The backoffice prorates rentals by billable days and issues invoices to Softland through a queue. The integration layer also receives changes from Softland through webhooks.",
+      },
+    },
   },
   {
     slug: "susana",
@@ -163,6 +187,18 @@ export const caseStudies: CaseStudy[] = [
         href: "https://github.com/Fabioro1993/laravel-signed-tool-connector",
       },
     ],
+    diagram: {
+      src: {
+        es: "/diagrams/es/susana.svg",
+        en: "/diagrams/en/susana.svg",
+      },
+      width: 360,
+      height: 450,
+      description: {
+        es: "Susana usa los proveedores de LLM configurados y consulta los datos del cliente solo mediante peticiones firmadas a herramientas de solo lectura. El widget abre el chat con un token de vida corta que firma el conector.",
+        en: "Susana uses the configured LLM providers and queries client data only through signed requests to read-only tools. The widget opens the chat with a short-lived token signed by the connector.",
+      },
+    },
   },
   {
     slug: "legal-services",
@@ -208,6 +244,18 @@ export const caseStudies: CaseStudy[] = [
         en: "Tests covering duplicates and incomplete payloads.",
       },
     ],
+    diagram: {
+      src: {
+        es: "/diagrams/es/legal-services.svg",
+        en: "/diagrams/en/legal-services.svg",
+      },
+      width: 360,
+      height: 412,
+      description: {
+        es: "El pago en WooCommerce genera el cliente, el contrato y los casos sin duplicados, y luego se asigna el abogado. Webpay Plus cobra las cuotas de contratos existentes. Los cambios en casos y pagos quedan auditados.",
+        en: "A WooCommerce payment creates the client, contract, and cases without duplicates, and a lawyer is then assigned. Webpay Plus collects installments on existing contracts. Changes to cases and payments are audited.",
+      },
+    },
   },
   {
     slug: "clinical-simulation-records",
@@ -263,6 +311,18 @@ export const caseStudies: CaseStudy[] = [
         en: "Automated, gated deployment to Cloud Run.",
       },
     ],
+    diagram: {
+      src: {
+        es: "/diagrams/es/clinical-simulation-records.svg",
+        en: "/diagrams/en/clinical-simulation-records.svg",
+      },
+      width: 360,
+      height: 356,
+      description: {
+        es: "El subdominio determina la institución y cada una usa su propia base de datos; si no se reconoce, la petición no pasa a la base central.",
+        en: "The subdomain determines the institution, and each one uses its own database; if it is not recognized, the request never reaches the central database.",
+      },
+    },
   },
   {
     slug: "medical-appointment-system",
@@ -306,6 +366,18 @@ export const caseStudies: CaseStudy[] = [
         en: "236 tests passing as of October 19, 2026, 5 of them in the browser.",
       },
     ],
+    diagram: {
+      src: {
+        es: "/diagrams/es/medical-appointment-system.svg",
+        en: "/diagrams/en/medical-appointment-system.svg",
+      },
+      width: 360,
+      height: 286,
+      description: {
+        es: "Las reservas bloquean la agenda del médico y revalidan la hora; el acceso a fichas exige permiso y relación asistencial, y cada lectura queda auditada.",
+        en: "Bookings lock the doctor's schedule and revalidate the time slot; record access requires permission and a care relationship, and every read is audited.",
+      },
+    },
   },
 ];
 
