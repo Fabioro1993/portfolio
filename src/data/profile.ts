@@ -88,6 +88,11 @@ export const profile: Profile = {
       { label: "Email", href: "mailto:sfabi268@gmail.com" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/ofabiana/" },
       { label: "GitHub", href: "https://github.com/Fabioro1993" },
+      {
+        label: "CV (PDF)",
+        // El archivo está en public/ con este mismo nombre.
+        href: "/CV%20-%20Fabiana%20Orozco%20FullStack-v4.pdf",
+      },
     ],
   },
 };
