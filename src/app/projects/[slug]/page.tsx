@@ -36,7 +36,8 @@ export default function ProjectPage({ params }: Props) {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
       <Link href="/#proyectos" className="text-sm hover:underline">
-        ← <T text={{ es: "Volver a proyectos", en: "Back to projects" }} />
+        <span aria-hidden="true">← </span>
+        <T text={{ es: "Volver a proyectos", en: "Back to projects" }} />
       </Link>
       <CaseStudyDetail params={params} />
     </main>

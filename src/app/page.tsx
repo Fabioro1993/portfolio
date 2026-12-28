@@ -3,7 +3,7 @@ import { T } from "@/components/LocaleProvider";
 import { OutboundLink } from "@/components/OutboundLink";
 import { profile } from "@/data/profile";
 
-const sectionClass = "scroll-mt-28 border-t border-foreground/10 py-16";
+const sectionClass = "border-t border-foreground/10 py-16";
 const headingClass = "mb-8 text-2xl font-semibold tracking-tight";
 
 export default function Home() {

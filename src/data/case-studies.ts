@@ -23,6 +23,9 @@ export const domains: Domain[] = [
   healthtechMultitenant,
 ];
 
+const sdkRepoUrl =
+  "https://github.com/Fabioro1993/laravel-signed-tool-connector";
+
 // El orden del arreglo es el orden de la grilla en la home.
 export const caseStudies: CaseStudy[] = [
   {
@@ -184,9 +187,10 @@ export const caseStudies: CaseStudy[] = [
     links: [
       {
         label: "laravel-signed-tool-connector (GitHub)",
-        href: "https://github.com/Fabioro1993/laravel-signed-tool-connector",
+        href: sdkRepoUrl,
       },
     ],
+    publicRepoUrl: sdkRepoUrl,
     diagram: {
       src: {
         es: "/diagrams/es/susana.svg",

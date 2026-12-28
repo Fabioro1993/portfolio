@@ -42,6 +42,8 @@ export interface CaseStudy {
   results: LocalizedText[];
   diagram?: Diagram;
   links?: ExternalLink[];
+  /** Repositorio público del SDK; agrega un enlace directo en la tarjeta. */
+  publicRepoUrl?: string;
 }
 
 export interface StackGroup {
