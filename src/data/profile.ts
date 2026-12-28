@@ -1,5 +1,8 @@
 import type { Profile } from "@/types/portfolio";
 
+// El archivo está en public/ con este mismo nombre.
+const cvHref = "/CV%20-%20Fabiana%20Orozco%20FullStack-v4.pdf";
+
 export const profile: Profile = {
   name: "Fabiana Orozco",
   hero: {
@@ -8,14 +11,33 @@ export const profile: Profile = {
       en: "Senior Full-Stack Engineer · Remote",
     },
     headline: {
-      es: "Plataformas web, integraciones críticas y flujos de IA auditables.",
-      en: "High-accountability web platforms, integrations, and auditable AI workflows.",
+      es: "Plataformas web, integraciones críticas y",
+      en: "High-accountability web platforms, integrations, and",
+    },
+    headlineAccent: {
+      es: "flujos de IA auditables.",
+      en: "auditable AI workflows.",
     },
     intro: {
       es: "Más de 8 años construyendo APIs, interfaces en React/TypeScript y automatización en producción con Laravel, Java/Spring Boot y MySQL.",
       en: "8+ years building APIs, React/TypeScript interfaces, and production automation across Laravel, Java/Spring Boot, and MySQL.",
     },
   },
+  cvHref,
+  metrics: [
+    {
+      value: { es: "8+", en: "8+" },
+      label: { es: "años de experiencia", en: "years of experience" },
+    },
+    {
+      value: { es: "10+", en: "10+" },
+      label: { es: "proyectos en producción", en: "projects in production" },
+    },
+    {
+      value: { es: "1", en: "1" },
+      label: { es: "SDK open source", en: "open source SDK" },
+    },
+  ],
   philosophy: [
     {
       title: { es: "Trade-offs explícitos", en: "Explicit trade-offs" },
@@ -90,8 +112,7 @@ export const profile: Profile = {
       { label: "GitHub", href: "https://github.com/Fabioro1993" },
       {
         label: "CV (PDF)",
-        // El archivo está en public/ con este mismo nombre.
-        href: "/CV%20-%20Fabiana%20Orozco%20FullStack-v4.pdf",
+        href: cvHref,
       },
     ],
   },

@@ -16,11 +16,16 @@ const filters: { id: string; label: LocalizedText }[] = [
   ),
 ];
 
+// sort es estable: dentro de cada grupo se mantiene el orden de los datos.
+const orderedCaseStudies = [...caseStudies].sort(
+  (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
+);
+
 export function CaseStudyGrid() {
   const { locale } = useLocale();
   const [activeId, setActiveId] = useState(ALL);
 
-  const visible = caseStudies.filter(
+  const visible = orderedCaseStudies.filter(
     (caseStudy) => activeId === ALL || caseStudy.domain.id === activeId,
   );
 
@@ -35,17 +40,31 @@ export function CaseStudyGrid() {
           <button
             key={filter.id}
             type="button"
+            data-domain={filter.id}
             aria-pressed={activeId === filter.id}
             onClick={() => setActiveId(filter.id)}
-            className="cursor-pointer rounded-full border border-foreground/20 px-4 py-1.5 hover:border-foreground/50 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:font-medium aria-pressed:text-accent"
           >
+            {filter.id !== ALL && (
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-domain"
+              />
+            )}
             <T text={filter.label} />
           </button>
         ))}
       </div>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        className={`grid gap-5 sm:grid-cols-2 ${activeId === ALL ? "lg:grid-cols-4" : ""}`}
+      >
         {visible.map((caseStudy) => (
-          <li key={caseStudy.slug}>
+          <li
+            key={caseStudy.slug}
+            className={
+              activeId === ALL && caseStudy.featured ? "sm:col-span-2" : ""
+            }
+          >
             <CaseStudyCard caseStudy={caseStudy} />
           </li>
         ))}

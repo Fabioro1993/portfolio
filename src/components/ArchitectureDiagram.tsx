@@ -34,10 +34,11 @@ export function ArchitectureDiagram({ title, diagram }: Props) {
           width={diagram.width}
           height={diagram.height}
           onError={() => setFailedSrc(src)}
-          className="mx-auto mb-4 h-auto w-full max-w-md"
+          // El SVG no hereda el tema de la página, así que en oscuro va sobre un panel claro.
+          className="mx-auto mb-4 h-auto w-full max-w-md dark:rounded-xl dark:bg-[#fdf8f0] dark:p-4"
         />
       )}
-      <figcaption className="text-sm text-foreground/70">
+      <figcaption className="text-sm text-foreground-muted">
         <T text={diagram.description} />
       </figcaption>
     </figure>

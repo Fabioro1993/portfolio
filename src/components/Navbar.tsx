@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { T, useLocale } from "@/components/LocaleProvider";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { profile } from "@/data/profile";
 import type { Locale, LocalizedText } from "@/types/portfolio";
 
@@ -22,10 +23,10 @@ export function Navbar() {
   const { locale, setLocale } = useLocale();
 
   return (
-    <header className="sticky top-0 z-10 border-b border-foreground/10 bg-background">
+    <header className="sticky top-0 z-10 border-b border-border bg-background/85 backdrop-blur">
       <nav
         aria-label={locale === "es" ? "Principal" : "Main"}
-        className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4 text-sm"
+        className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3 sm:gap-x-6 text-sm"
       >
         <Link href="/" className="mr-auto font-semibold">
           {profile.name}
@@ -45,7 +46,7 @@ export function Navbar() {
                 aria-label={`${id.toUpperCase()} – ${name}`}
                 aria-pressed={locale === id}
                 onClick={() => setLocale(id)}
-                className="cursor-pointer px-2 py-1 uppercase text-foreground/60 hover:text-foreground aria-pressed:font-bold aria-pressed:text-foreground aria-pressed:underline aria-pressed:underline-offset-4"
+                className="cursor-pointer px-2 py-1 uppercase text-foreground/60 hover:text-foreground aria-pressed:font-bold aria-pressed:text-accent aria-pressed:underline aria-pressed:underline-offset-4"
               >
                 {id}
               </button>
@@ -53,10 +54,11 @@ export function Navbar() {
           ))}
           <span aria-hidden="true">]</span>
         </div>
+        <ThemeToggle />
         <ul className="flex w-full gap-5 sm:w-auto">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="hover:underline">
+              <Link href={link.href} className="text-foreground-muted transition-colors hover:text-accent">
                 <T text={link.label} />
               </Link>
             </li>

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { T } from "@/components/LocaleProvider";
 import { OutboundLink } from "@/components/OutboundLink";
+import { ProjectIllustration } from "@/components/ProjectIllustration";
+import { TechChips } from "@/components/TechChips";
 import { caseStudies, getCaseStudy } from "@/data/case-studies";
 import { ogImage } from "@/data/site";
 
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function ProjectPage({ params }: Props) {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-      <Link href="/#proyectos" className="text-sm hover:underline">
+      <Link href="/#proyectos" className="text-sm text-accent hover:underline">
         <span aria-hidden="true">← </span>
         <T text={{ es: "Volver a proyectos", en: "Back to projects" }} />
       </Link>
@@ -51,23 +53,33 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
   const headingClass = "mb-3 text-xl font-semibold";
 
   return (
-    <article className="mt-8 space-y-12">
+    <article data-domain={caseStudy.domain.id} className="mt-8 space-y-12">
       <header>
-        <p className="text-sm text-foreground/70">
-          <T text={caseStudy.domain.label} />
-        </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">
-          <T text={caseStudy.title} />
-        </h1>
-        <p className="mt-4 text-lg text-foreground/70">
-          <T text={caseStudy.summary} />
-        </p>
+        <div className="flex flex-col-reverse items-start justify-between gap-6 sm:flex-row">
+          <div>
+            <p className="font-mono text-sm font-medium text-domain">
+              <T text={caseStudy.domain.label} />
+            </p>
+            <h1 className="mt-2 text-4xl font-semibold tracking-tight">
+              <T text={caseStudy.title} />
+            </h1>
+            <p className="mt-4 text-lg text-foreground-muted">
+              <T text={caseStudy.summary} />
+            </p>
+          </div>
+          {caseStudy.illustration && (
+            <ProjectIllustration
+              illustration={caseStudy.illustration}
+              className="size-28 sm:size-40"
+            />
+          )}
+        </div>
         <p className="mt-6 text-sm">
           {caseStudy.year} · <T text={caseStudy.status} />
         </p>
-        <p className="mt-2 font-mono text-xs text-foreground/70">
-          {caseStudy.stack.join(" · ")}
-        </p>
+        <div className="mt-4">
+          <TechChips items={caseStudy.stack} />
+        </div>
       </header>
 
       <section>
@@ -113,7 +125,7 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
         <h2 className={headingClass}>
           <T text={{ es: "Resultados", en: "Results" }} />
         </h2>
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-5 marker:text-domain">
           {caseStudy.results.map((result) => (
             <li key={result.es}>
               <T text={result} />
@@ -132,7 +144,7 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
               <li key={link.href}>
                 <OutboundLink
                   href={link.href}
-                  className="break-words underline underline-offset-4"
+                  className="break-words text-accent underline underline-offset-4"
                 >
                   {link.label}
                 </OutboundLink>

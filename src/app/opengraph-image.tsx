@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 96,
-        background: "#0a0a0a",
-        color: "#ededed",
+        background: "#fdf8f0",
+        color: "#25282d",
       }}
     >
       <div style={{ fontSize: 96, letterSpacing: -3 }}>{profile.name}</div>
@@ -26,9 +26,9 @@ export default function OpenGraphImage() {
         style={{
           marginTop: 64,
           paddingTop: 36,
-          borderTop: "2px solid #3a3a3a",
+          borderTop: "4px solid #d95b12",
           fontSize: 32,
-          color: "#a3a3a3",
+          color: "#5f5850",
         }}
       >
         Laravel · Java/Spring Boot · React/TypeScript · MySQL

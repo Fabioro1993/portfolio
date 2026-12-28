@@ -25,12 +25,30 @@ export interface Diagram {
   description: LocalizedText;
 }
 
+/** Ilustración cuadrada del proyecto. */
+export interface Illustration {
+  /** Ruta dentro de public/. */
+  src: string;
+  alt: LocalizedText;
+}
+
+/** Cifra o resultado breve que se muestra en grande. */
+export interface Metric {
+  value: LocalizedText;
+  label: LocalizedText;
+}
+
 export interface CaseStudy {
   /** Segmento de URL: /projects/[slug] */
   slug: string;
   domain: Domain;
   title: LocalizedText;
   summary: LocalizedText;
+  /** Resultado principal; se muestra en la tarjeta. */
+  highlight: Metric;
+  illustration?: Illustration;
+  /** Los destacados ocupan una tarjeta grande y van primero en la portada. */
+  featured?: boolean;
   role: LocalizedText;
   /** Año o rango, p. ej. "2025–2026". */
   year: string;
@@ -72,8 +90,13 @@ export interface Profile {
   hero: {
     role: LocalizedText;
     headline: LocalizedText;
+    /** Cierre del titular, resaltado con el color de marca. */
+    headlineAccent: LocalizedText;
     intro: LocalizedText;
   };
+  /** Ruta del CV dentro de public/. */
+  cvHref: string;
+  metrics: Metric[];
   philosophy: Principle[];
   stack: StackGroup[];
   openSourceProjects: OpenSourceProject[];
