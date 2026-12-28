@@ -1,48 +1,74 @@
 export type Locale = "es" | "en";
 
+export const DEFAULT_LOCALE: Locale = "es";
+
 /** Texto disponible en todos los idiomas del sitio. */
-export type Localized = Record<Locale, string>;
+export type LocalizedText = Record<Locale, string>;
+
+export type DomainId =
+  | "operations-integrations"
+  | "ai-security"
+  | "healthtech-multitenant";
+
+/** Área a la que pertenece un caso; se usa para filtrar la portada. */
+export interface Domain {
+  id: DomainId;
+  label: LocalizedText;
+}
 
 export interface CaseStudy {
   /** Segmento de URL: /projects/[slug] */
   slug: string;
-  title: Localized;
-  summary: Localized;
-  role: Localized;
+  domain: Domain;
+  title: LocalizedText;
+  summary: LocalizedText;
+  role: LocalizedText;
+  /** Año o rango, p. ej. "2025–2026". */
   year: string;
+  /** Estado del proyecto y visibilidad del código. */
+  status: LocalizedText;
   stack: string[];
-  problem: Localized;
-  solution: Localized;
-  results: Localized[];
+  problem: LocalizedText;
+  solution: LocalizedText;
+  results: LocalizedText[];
   /** Definición Mermaid de la arquitectura (opcional). */
   diagram?: string;
+  links?: ExternalLink[];
 }
 
 export interface StackGroup {
-  name: Localized;
+  name: LocalizedText;
   items: string[];
 }
 
-export interface ContactLink {
+export interface ExternalLink {
   label: string;
   href: string;
 }
 
+export interface OpenSourceProject {
+  name: string;
+  description: LocalizedText;
+  href: string;
+}
+
 export interface Principle {
-  title: Localized;
-  description: Localized;
+  title: LocalizedText;
+  description: LocalizedText;
 }
 
 export interface Profile {
   name: string;
   hero: {
-    headline: Localized;
-    intro: Localized;
+    role: LocalizedText;
+    headline: LocalizedText;
+    intro: LocalizedText;
   };
   philosophy: Principle[];
   stack: StackGroup[];
+  openSourceProjects: OpenSourceProject[];
   contact: {
-    message: Localized;
-    links: ContactLink[];
+    message: LocalizedText;
+    links: ExternalLink[];
   };
 }

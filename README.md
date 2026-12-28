@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio de Fabiana Orozco
 
-## Getting Started
+Portafolio con seis casos de estudio en español (por defecto) e inglés. Hecho con Next.js (App Router), TypeScript y Tailwind CSS.
 
-First, run the development server:
+Proyecto open source destacado: [laravel-signed-tool-connector](https://github.com/Fabioro1993/laravel-signed-tool-connector), un paquete Laravel para conectar asistentes de IA mediante herramientas de solo lectura y peticiones firmadas.
+
+## Desarrollo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+El sitio queda en `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verificación
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Contenido
 
-To learn more about Next.js, take a look at the following resources:
+- `src/data/profile.ts`: perfil, stack, open source y contacto.
+- `src/data/case-studies.ts`: dominios y casos de estudio.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Despliegue
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fuera de Vercel, define `SITE_URL` (por ejemplo, `https://midominio.com`) antes del build para que los metadatos usen la URL pública.

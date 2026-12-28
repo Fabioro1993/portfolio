@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { T } from "@/components/LocaleProvider";
 import { MermaidDiagram } from "@/components/MermaidDiagram";
+import { OutboundLink } from "@/components/OutboundLink";
 import { caseStudies, getCaseStudy } from "@/data/case-studies";
 
 type Props = PageProps<"/projects/[slug]">;
@@ -19,6 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: caseStudy.title.es,
     description: caseStudy.summary.es,
+    openGraph: {
+      type: "article",
+      title: caseStudy.title.es,
+      description: caseStudy.summary.es,
+    },
   };
 }
 
@@ -45,14 +51,17 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
   return (
     <article className="mt-8 space-y-12">
       <header>
-        <h1 className="text-4xl font-semibold tracking-tight">
+        <p className="text-sm text-foreground/70">
+          <T text={caseStudy.domain.label} />
+        </p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight">
           <T text={caseStudy.title} />
         </h1>
         <p className="mt-4 text-lg text-foreground/70">
           <T text={caseStudy.summary} />
         </p>
         <p className="mt-6 text-sm">
-          <T text={caseStudy.role} /> · {caseStudy.year}
+          {caseStudy.year} · <T text={caseStudy.status} />
         </p>
         <p className="mt-2 font-mono text-xs text-foreground/70">
           {caseStudy.stack.join(" · ")}
@@ -65,6 +74,15 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
         </h2>
         <p>
           <T text={caseStudy.problem} />
+        </p>
+      </section>
+
+      <section>
+        <h2 className={headingClass}>
+          <T text={{ es: "Mi rol", en: "My role" }} />
+        </h2>
+        <p>
+          <T text={caseStudy.role} />
         </p>
       </section>
 
@@ -98,6 +116,26 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
           ))}
         </ul>
       </section>
+
+      {caseStudy.links && (
+        <section>
+          <h2 className={headingClass}>
+            <T text={{ es: "Enlaces", en: "Links" }} />
+          </h2>
+          <ul className="space-y-2">
+            {caseStudy.links.map((link) => (
+              <li key={link.href}>
+                <OutboundLink
+                  href={link.href}
+                  className="break-words underline underline-offset-4"
+                >
+                  {link.label}
+                </OutboundLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }
