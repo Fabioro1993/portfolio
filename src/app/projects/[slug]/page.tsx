@@ -5,8 +5,9 @@ import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { T } from "@/components/LocaleProvider";
 import { OutboundLink } from "@/components/OutboundLink";
 import { ProjectIllustration } from "@/components/ProjectIllustration";
+import { ProjectPreview } from "@/components/ProjectPreview";
 import { TechChips } from "@/components/TechChips";
-import { caseStudies, getCaseStudy } from "@/data/case-studies";
+import { caseStudies, getCaseStudy, getNextCaseStudy } from "@/data/case-studies";
 import { ogImage } from "@/data/site";
 
 type Props = PageProps<"/projects/[slug]">;
@@ -50,6 +51,7 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
   const caseStudy = getCaseStudy((await params).slug);
   if (!caseStudy) notFound();
 
+  const nextCaseStudy = getNextCaseStudy(caseStudy.slug);
   const headingClass = "mb-3 text-xl font-semibold";
 
   return (
@@ -81,6 +83,26 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
           <TechChips items={caseStudy.stack} />
         </div>
       </header>
+
+      <section className="rounded-2xl border border-domain/30 bg-domain/5 p-6 sm:p-8">
+        <h2 className={headingClass}>
+          <T text={{ es: "Resultados", en: "Results" }} />
+        </h2>
+        <ul className="space-y-3 text-lg">
+          {caseStudy.results.map((result) => (
+            <li key={result.es} className="flex gap-3">
+              <span aria-hidden="true" className="font-semibold text-domain">
+                ✓
+              </span>
+              <span>
+                <T text={result} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <ProjectPreview slug={caseStudy.slug} />
 
       <section>
         <h2 className={headingClass}>
@@ -121,19 +143,6 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
         </section>
       )}
 
-      <section>
-        <h2 className={headingClass}>
-          <T text={{ es: "Resultados", en: "Results" }} />
-        </h2>
-        <ul className="list-disc space-y-2 pl-5 marker:text-domain">
-          {caseStudy.results.map((result) => (
-            <li key={result.es}>
-              <T text={result} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {caseStudy.links && (
         <section>
           <h2 className={headingClass}>
@@ -153,6 +162,31 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
           </ul>
         </section>
       )}
+
+      <div
+        data-domain={nextCaseStudy.domain.id}
+        className="border-t border-border pt-8"
+      >
+        <Link
+          href={`/projects/${nextCaseStudy.slug}`}
+          className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-surface p-6 transition-colors hover:border-domain"
+        >
+          <span>
+            <span className="block text-sm text-foreground-muted">
+              <T text={{ es: "Siguiente caso", en: "Next case study" }} />
+            </span>
+            <span className="block text-xl font-semibold">
+              <T text={nextCaseStudy.title} />
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="text-2xl text-domain transition-transform motion-safe:group-hover:translate-x-1"
+          >
+            →
+          </span>
+        </Link>
+      </div>
     </article>
   );
 }

@@ -29,7 +29,6 @@ export const domains: Domain[] = [
 const sdkRepoUrl =
   "https://github.com/Fabioro1993/laravel-signed-tool-connector";
 
-// La grilla de la home respeta este orden, con los destacados (featured) primero.
 export const caseStudies: CaseStudy[] = [
   {
     slug: "energy",
@@ -142,8 +141,8 @@ export const caseStudies: CaseStudy[] = [
         en: "In production, with traceability from the initial request to the Softland invoice.",
       },
       {
-        es: "Contribución propia de unos 780 commits.",
-        en: "Personal contribution of around 780 commits.",
+        es: "Prorrateo de arriendos en UF y CLP calculado automáticamente por días facturables.",
+        en: "Rental proration in UF and CLP calculated automatically by billable days.",
       },
     ],
     diagram: {
@@ -442,6 +441,19 @@ export const caseStudies: CaseStudy[] = [
     },
   },
 ];
+
+/** Orden de la portada: destacados primero; sort es estable y conserva el orden del arreglo. */
+export const orderedCaseStudies = [...caseStudies].sort(
+  (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
+);
+
+/** Caso que sigue en el orden de la portada; tras el último vuelve al primero. */
+export function getNextCaseStudy(slug: string): CaseStudy {
+  const index = orderedCaseStudies.findIndex(
+    (caseStudy) => caseStudy.slug === slug,
+  );
+  return orderedCaseStudies[(index + 1) % orderedCaseStudies.length];
+}
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((caseStudy) => caseStudy.slug === slug);

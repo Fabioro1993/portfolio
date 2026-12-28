@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { T, useLocale } from "@/components/LocaleProvider";
-import { caseStudies, domains } from "@/data/case-studies";
+import { caseStudies, domains, orderedCaseStudies } from "@/data/case-studies";
 import type { LocalizedText } from "@/types/portfolio";
 
 const ALL = "all";
@@ -15,11 +15,6 @@ const filters: { id: string; label: LocalizedText }[] = [
     caseStudies.some((caseStudy) => caseStudy.domain.id === domain.id),
   ),
 ];
-
-// sort es estable: dentro de cada grupo se mantiene el orden de los datos.
-const orderedCaseStudies = [...caseStudies].sort(
-  (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
-);
 
 export function CaseStudyGrid() {
   const { locale } = useLocale();

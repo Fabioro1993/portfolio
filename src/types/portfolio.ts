@@ -83,6 +83,23 @@ export interface OpenSourceProject {
 export interface Principle {
   title: LocalizedText;
   description: LocalizedText;
+  /** Caso real que respalda el principio. */
+  example: { text: LocalizedText; slug: string };
+}
+
+export interface Job {
+  company: string;
+  role: LocalizedText;
+  location: LocalizedText;
+  period: LocalizedText;
+  highlights: LocalizedText[];
+  stack: string[];
+}
+
+export interface Education {
+  title: LocalizedText;
+  institution: string;
+  period: string;
 }
 
 export interface Profile {
@@ -97,6 +114,10 @@ export interface Profile {
   /** Ruta del CV dentro de public/. */
   cvHref: string;
   metrics: Metric[];
+  experience: Job[];
+  /** Un elemento por párrafo. */
+  about: LocalizedText[];
+  education: Education[];
   philosophy: Principle[];
   stack: StackGroup[];
   openSourceProjects: OpenSourceProject[];

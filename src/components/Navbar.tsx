@@ -9,8 +9,9 @@ import type { Locale, LocalizedText } from "@/types/portfolio";
 
 const links: { href: string; label: LocalizedText }[] = [
   { href: "/#proyectos", label: { es: "Proyectos", en: "Projects" } },
-  { href: "/#filosofia", label: { es: "Filosofía", en: "Philosophy" } },
-  { href: "/#stack", label: { es: "Stack", en: "Stack" } },
+  { href: "/#experiencia", label: { es: "Experiencia", en: "Experience" } },
+  { href: "/#sobre-mi", label: { es: "Sobre mí", en: "About" } },
+  { href: "/#open-source", label: { es: "Open source", en: "Open source" } },
   { href: "/#contacto", label: { es: "Contacto", en: "Contact" } },
 ];
 
@@ -55,7 +56,7 @@ export function Navbar() {
           <span aria-hidden="true">]</span>
         </div>
         <ThemeToggle />
-        <ul className="flex w-full gap-5 sm:w-auto">
+        <ul className="flex w-full gap-5 overflow-x-auto whitespace-nowrap md:w-auto">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="text-foreground-muted transition-colors hover:text-accent">
