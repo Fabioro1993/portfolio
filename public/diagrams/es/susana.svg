@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="450" viewBox="0 0 360 450">
+<style>
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-anchor:middle;fill:#171717}
+.d{fill:#5c5c5c}
+rect{fill:#fafafa;stroke:#c4c4c4}
+.g{fill:none;stroke-dasharray:4 4}
+path{fill:none;stroke:#737373;stroke-width:1.5}
+marker path{fill:#737373;stroke:none}
+@media (prefers-color-scheme:dark){text{fill:#ededed}.d{fill:#a8a8a8}rect{fill:#161616;stroke:#4a4a4a}.g{fill:none}path{stroke:#8f8f8f}marker path{fill:#8f8f8f}}
+</style>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="g" x="2" y="2" width="356" height="86" rx="10"/>
+<text class="d" x="180" y="20" font-size="11.5">LlmClient · orden de fallback por proyecto</text>
+<rect x="14" y="30" width="104" height="46" rx="8"/>
+<text x="66" y="58" font-size="12.5" font-weight="600">Gemini</text>
+<rect x="128" y="30" width="104" height="46" rx="8"/>
+<text x="180" y="58" font-size="12.5" font-weight="600">Anthropic</text>
+<rect x="242" y="30" width="104" height="46" rx="8"/>
+<text x="294" y="58" font-size="12.5" font-weight="600">OpenAI</text>
+<path d="M180 92V120" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="2" y="124" width="356" height="56" rx="8"/>
+<text x="180" y="147" font-size="14" font-weight="600">Núcleo de Susana</text>
+<text class="d" x="180" y="164" font-size="11.5">streaming · elige la herramienta</text>
+<path d="M22 180V296" marker-end="url(#a)"/>
+<path d="M168 300V184" marker-end="url(#a)"/>
+<text x="95" y="212" font-size="11.5" font-weight="600">↓ petición firmada</text>
+<text class="d" x="95" y="230" font-size="11.5">HMAC-SHA256</text>
+<text class="d" x="95" y="246" font-size="11.5">±60 s · nonce</text>
+<text x="95" y="272" font-size="11.5" font-weight="600">resultados ↑</text>
+<rect x="200" y="212" width="158" height="56" rx="8"/>
+<text x="279" y="235" font-size="12.5" font-weight="600">Widget embebible</text>
+<text class="d" x="279" y="252" font-size="11.5">JWT HS256 · 120 s</text>
+<path d="M279 300V272" marker-end="url(#a)"/>
+<path d="M279 212V184" marker-end="url(#a)"/>
+<rect x="2" y="300" width="356" height="56" rx="8"/>
+<text x="180" y="323" font-size="14" font-weight="600">Conector Laravel</text>
+<text class="d" x="180" y="340" font-size="11.5">herramientas de solo lectura · firma el token</text>
+<path d="M180 360V388" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="2" y="392" width="356" height="56" rx="8"/>
+<text x="180" y="425" font-size="14" font-weight="600">Base de datos del cliente</text>
+</svg>
