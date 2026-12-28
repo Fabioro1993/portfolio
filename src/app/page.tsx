@@ -1,5 +1,6 @@
 import { CaseStudyGrid } from "@/components/CaseStudyGrid";
 import { T } from "@/components/LocaleProvider";
+import { OutboundLink } from "@/components/OutboundLink";
 import { profile } from "@/data/profile";
 
 const sectionClass = "scroll-mt-28 border-t border-foreground/10 py-16";
@@ -66,12 +67,12 @@ export default function Home() {
         <ul className="space-y-6">
           {profile.openSourceProjects.map((project) => (
             <li key={project.href}>
-              <a
+              <OutboundLink
                 href={project.href}
                 className="font-mono font-semibold break-words underline underline-offset-4"
               >
                 {project.name}
-              </a>
+              </OutboundLink>
               <p className="mt-2 max-w-2xl text-foreground/70">
                 <T text={project.description} />
               </p>
@@ -90,9 +91,9 @@ export default function Home() {
         <ul className="mt-6 flex flex-wrap gap-6">
           {profile.contact.links.map((link) => (
             <li key={link.label}>
-              <a href={link.href} className="underline underline-offset-4">
+              <OutboundLink href={link.href} className="underline underline-offset-4">
                 {link.label}
-              </a>
+              </OutboundLink>
             </li>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { T } from "@/components/LocaleProvider";
 import { MermaidDiagram } from "@/components/MermaidDiagram";
+import { OutboundLink } from "@/components/OutboundLink";
 import { caseStudies, getCaseStudy } from "@/data/case-studies";
 
 type Props = PageProps<"/projects/[slug]">;
@@ -124,12 +125,12 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
           <ul className="space-y-2">
             {caseStudy.links.map((link) => (
               <li key={link.href}>
-                <a
+                <OutboundLink
                   href={link.href}
                   className="break-words underline underline-offset-4"
                 >
                   {link.label}
-                </a>
+                </OutboundLink>
               </li>
             ))}
           </ul>

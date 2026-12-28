@@ -12,8 +12,8 @@ export const profile: Profile = {
       en: "High-accountability web platforms, integrations, and auditable AI workflows.",
     },
     intro: {
-      es: "Más de 5 años construyendo APIs, interfaces en React/TypeScript y automatización en producción con Laravel, Java/Spring Boot y MySQL.",
-      en: "5+ years building APIs, React/TypeScript interfaces, and production automation across Laravel, Java/Spring Boot, and MySQL.",
+      es: "Más de 8 años construyendo APIs, interfaces en React/TypeScript y automatización en producción con Laravel, Java/Spring Boot y MySQL.",
+      en: "8+ years building APIs, React/TypeScript interfaces, and production automation across Laravel, Java/Spring Boot, and MySQL.",
     },
   },
   philosophy: [

@@ -79,8 +79,8 @@ export const caseStudies: CaseStudy[] = [
       en: "Internal platform for renting, selling, and repairing radio communication equipment, integrated with Softland ERP.",
     },
     role: {
-      es: "Desarrolladora Full-Stack desde noviembre de 2024. Autora principal del cálculo de arriendo, los flujos de requerimientos y aprobaciones, inventario, reportes/CLI y pruebas. La integración de Azure SSO la hizo otro integrante del equipo.",
-      en: "Full-Stack Developer since November 2024. Main author of the rental calculation, request and approval flows, inventory, reports/CLI, and tests. Another team member built the Azure SSO integration.",
+      es: "Desarrolladora Full-Stack desde noviembre de 2024. Autora principal del cálculo de arriendo, los flujos de requerimientos y aprobaciones, inventario, reportes/CLI y pruebas.",
+      en: "Full-Stack Developer since November 2024. Main author of the rental calculation, request and approval flows, inventory, reports/CLI, and tests.",
     },
     year: "2024–2026",
     status: {
@@ -109,8 +109,8 @@ export const caseStudies: CaseStudy[] = [
         en: "In production, with traceability from the initial request to the Softland invoice.",
       },
       {
-        es: "Contribución propia de unos 780 commits, cerca del 28 % de la rama principal.",
-        en: "Personal contribution of around 780 commits, about 28% of the main branch.",
+        es: "Contribución propia de unos 780 commits.",
+        en: "Personal contribution of around 780 commits.",
       },
     ],
   },
@@ -217,12 +217,12 @@ export const caseStudies: CaseStudy[] = [
       en: "Clinical Simulation Records",
     },
     summary: {
-      es: "Registro y evaluación de prácticas con pacientes simulados, con una base de datos por institución.",
-      en: "Recording and assessment of simulated-patient practice, with one database per institution.",
+      es: "Registro y evaluación de prácticas clínicas con pacientes simulados, con una base de datos separada para cada institución de salud.",
+      en: "Recording and assessment of clinical training sessions with simulated patients, with a separate database for each health institution.",
     },
     role: {
-      es: "Desarrolladora Full-Stack, una de los 2 desarrolladores principales. Hice la base multi-tenant, 2FA por correo, RBAC, CSV, auditoría, rúbricas, UI, pruebas con Testcontainers y Vitest, y 13 pruebas E2E en Playwright. El otro desarrollador principal lideró ficha clínica, odontograma y sesiones.",
-      en: "Full-Stack Developer, one of 2 main developers. I built the multi-tenant foundation, email 2FA, RBAC, CSV, auditing, rubrics, UI, Testcontainers and Vitest tests, and 13 Playwright E2E tests. The other main developer led the clinical record, dental chart, and sessions.",
+      es: "Desarrolladora Full-Stack en equipo. Hice la base multi-tenant, 2FA por correo, RBAC, CSV, auditoría, rúbricas, UI, pruebas con Testcontainers y Vitest, y 13 pruebas E2E en Playwright.",
+      en: "Full-Stack Developer on a team. I built the multi-tenant foundation, email 2FA, RBAC, CSV, auditing, rubrics, UI, Testcontainers and Vitest tests, and 13 Playwright E2E tests.",
     },
     year: "2026",
     status: {
@@ -276,8 +276,8 @@ export const caseStudies: CaseStudy[] = [
       en: "Medical scheduling and online booking, with record access tied to the care relationship.",
     },
     role: {
-      es: "Única desarrolladora Full-Stack, sobre prototipos y especificaciones entregadas. Trabajé con apoyo de un agente de IA y tomé las decisiones finales.",
-      en: "Sole Full-Stack Developer, working from provided prototypes and specifications. I worked with the support of an AI agent and made the final decisions.",
+      es: "Única desarrolladora Full-Stack. Creé los prototipos y las especificaciones, desarrollé el sistema con apoyo de un agente de IA y tomé las decisiones finales.",
+      en: "Sole Full-Stack Developer. I created the prototypes and specifications, developed the system with the support of an AI agent, and made the final decisions.",
     },
     year: "2026",
     status: {
@@ -293,8 +293,8 @@ export const caseStudies: CaseStudy[] = [
       "Playwright",
     ],
     problem: {
-      es: "Había que reemplazar un sistema clínico heredado en el que todo el personal podía leer cualquier ficha y existía riesgo de solapamiento de citas.",
-      en: "A legacy clinical system had to be replaced: all staff could read any patient record, and appointments could overlap.",
+      es: "Había que reemplazar un sistema clínico heredado, con un control de acceso a fichas más granular y una agenda que evitara el solapamiento de citas.",
+      en: "A legacy clinical system had to be replaced, with more granular access control for patient records and scheduling that prevents overlapping appointments.",
     },
     solution: {
       es: "Agenda, reserva en línea, solicitudes ARCO (derechos sobre datos personales) sin cuenta, cifrado de narrativas clínicas, auditoría de lecturas y bloqueo con revalidación para evitar choques de citas. El acceso a fichas depende de la relación asistencial, sin excepción para superadministradores.",
@@ -304,10 +304,6 @@ export const caseStudies: CaseStudy[] = [
       {
         es: "236 pruebas aprobadas al 19 de octubre de 2026, 5 de ellas en navegador.",
         en: "236 tests passing as of October 19, 2026, 5 of them in the browser.",
-      },
-      {
-        es: "Pendiente: migración de datos heredados y filtros avanzados de Backpack PRO.",
-        en: "Still pending: legacy data migration and advanced Backpack PRO filters.",
       },
     ],
   },
