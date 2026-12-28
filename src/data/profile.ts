@@ -84,7 +84,10 @@ export const profile: Profile = {
       es: "¿Quieres conversar sobre un proyecto o una oportunidad remota? Encuéntrame aquí:",
       en: "Want to talk about a project or a remote opportunity? Find me here:",
     },
-    // TODO: agregar LinkedIn y email.
-    links: [{ label: "GitHub", href: "https://github.com/Fabioro1993" }],
+    links: [
+      { label: "Email", href: "mailto:sfabi268@gmail.com" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/ofabiana/" },
+      { label: "GitHub", href: "https://github.com/Fabioro1993" },
+    ],
   },
 };
