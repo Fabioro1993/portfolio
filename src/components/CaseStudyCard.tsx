@@ -8,6 +8,9 @@ export function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
       href={`/projects/${caseStudy.slug}`}
       className="flex h-full flex-col gap-3 rounded-lg border border-foreground/15 p-6 transition-colors hover:border-foreground/50"
     >
+      <p className="text-xs text-foreground/70">
+        <T text={caseStudy.domain.label} />
+      </p>
       <h3 className="text-lg font-semibold">
         <T text={caseStudy.title} />
       </h3>

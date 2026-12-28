@@ -15,12 +15,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// En Vercel se usa el dominio de producción; en otro hosting, definir SITE_URL.
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: profile.name,
     template: `%s | ${profile.name}`,
   },
   description: profile.hero.intro.es,
+  openGraph: {
+    type: "website",
+    siteName: profile.name,
+    title: `${profile.name} — ${profile.hero.role.es}`,
+    description: profile.hero.intro.es,
+    locale: "es_CL",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

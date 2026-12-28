@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { Fragment } from "react";
 import { T, useLocale } from "@/components/LocaleProvider";
 import { profile } from "@/data/profile";
-import type { Locale, Localized } from "@/types/portfolio";
+import type { Locale, LocalizedText } from "@/types/portfolio";
 
-const links: { href: string; label: Localized }[] = [
+const links: { href: string; label: LocalizedText }[] = [
   { href: "/#proyectos", label: { es: "Proyectos", en: "Projects" } },
   { href: "/#filosofia", label: { es: "Filosofía", en: "Philosophy" } },
   { href: "/#stack", label: { es: "Stack", en: "Stack" } },
@@ -35,19 +36,23 @@ export function Navbar() {
         <div
           role="group"
           aria-label={locale === "es" ? "Idioma" : "Language"}
-          className="flex gap-1 font-mono"
+          className="flex items-center font-mono"
         >
-          {locales.map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={locale === option}
-              onClick={() => setLocale(option)}
-              className="cursor-pointer rounded px-2 py-1 uppercase aria-pressed:bg-foreground aria-pressed:text-background"
-            >
-              {option}
-            </button>
+          <span aria-hidden="true">[</span>
+          {locales.map((option, index) => (
+            <Fragment key={option}>
+              {index > 0 && <span aria-hidden="true">|</span>}
+              <button
+                type="button"
+                aria-pressed={locale === option}
+                onClick={() => setLocale(option)}
+                className="cursor-pointer px-2 py-1 uppercase text-foreground/60 hover:text-foreground aria-pressed:font-bold aria-pressed:text-foreground aria-pressed:underline aria-pressed:underline-offset-4"
+              >
+                {option}
+              </button>
+            </Fragment>
           ))}
+          <span aria-hidden="true">]</span>
         </div>
       </nav>
     </header>

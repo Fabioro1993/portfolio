@@ -1,6 +1,5 @@
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { CaseStudyGrid } from "@/components/CaseStudyGrid";
 import { T } from "@/components/LocaleProvider";
-import { caseStudies } from "@/data/case-studies";
 import { profile } from "@/data/profile";
 
 const sectionClass = "scroll-mt-28 border-t border-foreground/10 py-16";
@@ -10,6 +9,9 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6">
       <section className="py-24">
+        <p className="mb-4 font-mono text-sm text-foreground/70">
+          <T text={profile.hero.role} />
+        </p>
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
           <T text={profile.hero.headline} />
         </h1>
@@ -22,13 +24,7 @@ export default function Home() {
         <h2 className={headingClass}>
           <T text={{ es: "Proyectos destacados", en: "Featured projects" }} />
         </h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((caseStudy) => (
-            <li key={caseStudy.slug}>
-              <CaseStudyCard caseStudy={caseStudy} />
-            </li>
-          ))}
-        </ul>
+        <CaseStudyGrid />
       </section>
 
       <section id="filosofia" className={sectionClass}>
@@ -51,7 +47,7 @@ export default function Home() {
 
       <section id="stack" className={sectionClass}>
         <h2 className={headingClass}>Stack</h2>
-        <dl className="grid gap-8 sm:grid-cols-3">
+        <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {profile.stack.map((group) => (
             <div key={group.name.es}>
               <dt className="font-semibold">
@@ -63,6 +59,25 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section id="open-source" className={sectionClass}>
+        <h2 className={headingClass}>Open source</h2>
+        <ul className="space-y-6">
+          {profile.openSourceProjects.map((project) => (
+            <li key={project.href}>
+              <a
+                href={project.href}
+                className="font-mono font-semibold break-words underline underline-offset-4"
+              >
+                {project.name}
+              </a>
+              <p className="mt-2 max-w-2xl text-foreground/70">
+                <T text={project.description} />
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="contacto" className={sectionClass}>

@@ -1,76 +1,315 @@
-import type { CaseStudy } from "@/types/portfolio";
+import type { CaseStudy, Domain } from "@/types/portfolio";
 
-// TODO: reemplazar los textos entre corchetes por los casos reales.
+const operationsIntegrations: Domain = {
+  id: "operations-integrations",
+  label: {
+    es: "Operaciones e Integraciones",
+    en: "Operations & Integrations",
+  },
+};
+const aiSecurity: Domain = {
+  id: "ai-security",
+  label: { es: "IA y Seguridad", en: "AI & Security" },
+};
+const healthtechMultitenant: Domain = {
+  id: "healthtech-multitenant",
+  label: { es: "Salud y Multi-Tenant", en: "HealthTech & Multi-Tenant" },
+};
+
+/** Orden de los botones del filtro en la portada. */
+export const domains: Domain[] = [
+  operationsIntegrations,
+  aiSecurity,
+  healthtechMultitenant,
+];
+
 // El orden del arreglo es el orden de la grilla en la home.
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "caso-1",
-    title: { es: "[Caso de estudio 1]", en: "[Case study 1]" },
-    summary: { es: "[Resumen en una frase]", en: "[One-sentence summary]" },
-    role: { es: "[Tu rol]", en: "[Your role]" },
-    year: "[Año]",
-    stack: ["[Tech 1]", "[Tech 2]"],
-    problem: { es: "[El problema]", en: "[The problem]" },
-    solution: { es: "[La solución]", en: "[The solution]" },
-    results: [{ es: "[Resultado medible]", en: "[Measurable result]" }],
-    diagram: `flowchart LR
-  A[Cliente] --> B[API]
-  B --> C[(Base de datos)]`,
+    slug: "energy",
+    domain: operationsIntegrations,
+    title: { es: "Energy", en: "Energy" },
+    summary: {
+      es: "Vista unificada por rol de los datos operativos de centrales eléctricas en Chile.",
+      en: "A unified, role-based view of operational data from power plants in Chile.",
+    },
+    role: {
+      es: "Desarrolladora Full-Stack en un equipo de 4. Responsable de principio a fin de barras, barras CEN, bitácora digital e instrucciones CDC, con foco adicional en centrales, carga intradiaria, RBAC, Pest y Cypress.",
+      en: "Full-Stack Developer on a team of 4. End-to-end owner of busbars, CEN busbars, the digital logbook, and CDC instructions, with additional focus on power plants, intraday loading, RBAC, Pest, and Cypress.",
+    },
+    year: "2025–2026",
+    status: {
+      es: "En producción · Repositorio privado",
+      en: "In production · Private repository",
+    },
+    stack: [
+      "PHP 8.3",
+      "Laravel 12",
+      "React 18",
+      "Vite 5",
+      "Queues & Scheduler",
+      "Pest",
+      "Cypress",
+    ],
+    problem: {
+      es: "Los datos operativos de las centrales estaban fragmentados entre las APIs del CEN (Coordinador Eléctrico Nacional), Excels diarios y correos, sin una vista unificada por rol.",
+      en: "Power plant operational data was scattered across the APIs of the CEN (Chile's national grid coordinator), daily Excel files, and emails, with no unified view per role.",
+    },
+    solution: {
+      es: "API modular en Laravel 12 y SPA en React 18/Vite 5, con colas, scheduler y reprocesamiento intradiario por columna afectada y fila ancla.",
+      en: "A modular Laravel 12 API and a React 18/Vite 5 SPA, with queues, a scheduler, and intraday reprocessing by affected column and anchor row.",
+    },
+    results: [
+      {
+        es: "En producción, con unos 15 usuarios operativos diarios.",
+        en: "In production, with around 15 daily operational users.",
+      },
+      {
+        es: "Ahorro estimado de unas 14 horas semanales de trabajo manual.",
+        en: "An estimated 14 hours of manual work saved per week.",
+      },
+    ],
   },
   {
-    slug: "caso-2",
-    title: { es: "[Caso de estudio 2]", en: "[Case study 2]" },
-    summary: { es: "[Resumen en una frase]", en: "[One-sentence summary]" },
-    role: { es: "[Tu rol]", en: "[Your role]" },
-    year: "[Año]",
-    stack: ["[Tech 1]", "[Tech 2]"],
-    problem: { es: "[El problema]", en: "[The problem]" },
-    solution: { es: "[La solución]", en: "[The solution]" },
-    results: [{ es: "[Resultado medible]", en: "[Measurable result]" }],
+    slug: "orders-backoffice",
+    domain: operationsIntegrations,
+    title: { es: "Orders Backoffice", en: "Orders Backoffice" },
+    summary: {
+      es: "Plataforma interna para arriendo, venta y reparación de equipos de radiocomunicación, integrada con Softland ERP.",
+      en: "Internal platform for renting, selling, and repairing radio communication equipment, integrated with Softland ERP.",
+    },
+    role: {
+      es: "Desarrolladora Full-Stack desde noviembre de 2024. Autora principal del cálculo de arriendo, los flujos de requerimientos y aprobaciones, inventario, reportes/CLI y pruebas. La integración de Azure SSO la hizo otro integrante del equipo.",
+      en: "Full-Stack Developer since November 2024. Main author of the rental calculation, request and approval flows, inventory, reports/CLI, and tests. Another team member built the Azure SSO integration.",
+    },
+    year: "2024–2026",
+    status: {
+      es: "En producción · Repositorio privado",
+      en: "In production · Private repository",
+    },
+    stack: [
+      "Laravel",
+      "Softland ERP",
+      "Queues",
+      "Azure SSO (Laravel Socialite)",
+      "RBAC",
+      "Automated Tests",
+    ],
+    problem: {
+      es: "El arriendo, la venta, la reparación y la trazabilidad por serie de los equipos se gestionaban de forma dispersa y desconectada de Softland ERP.",
+      en: "Equipment rental, sales, repairs, and serial-number traceability were handled in scattered ways, disconnected from Softland ERP.",
+    },
+    solution: {
+      es: "Plataforma en Laravel con servicios, mappers y estrategias para Softland, webhooks, facturación en cola, Azure SSO y un motor de prorrateo UF/CLP por cohortes.",
+      en: "A Laravel platform with services, mappers, and strategies for Softland, webhooks, queued invoicing, Azure SSO, and a cohort-based proration engine for UF (Chile's inflation-indexed unit) and CLP.",
+    },
+    results: [
+      {
+        es: "En producción, con trazabilidad desde el requerimiento hasta la factura en Softland.",
+        en: "In production, with traceability from the initial request to the Softland invoice.",
+      },
+      {
+        es: "Contribución propia de unos 780 commits, cerca del 28 % de la rama principal.",
+        en: "Personal contribution of around 780 commits, about 28% of the main branch.",
+      },
+    ],
   },
   {
-    slug: "caso-3",
-    title: { es: "[Caso de estudio 3]", en: "[Case study 3]" },
-    summary: { es: "[Resumen en una frase]", en: "[One-sentence summary]" },
-    role: { es: "[Tu rol]", en: "[Your role]" },
-    year: "[Año]",
-    stack: ["[Tech 1]", "[Tech 2]"],
-    problem: { es: "[El problema]", en: "[The problem]" },
-    solution: { es: "[La solución]", en: "[The solution]" },
-    results: [{ es: "[Resultado medible]", en: "[Measurable result]" }],
+    slug: "susana",
+    domain: aiSecurity,
+    title: { es: "Susana", en: "Susana" },
+    summary: {
+      es: "Copiloto multi-LLM que consulta datos de negocio con herramientas de solo lectura y peticiones firmadas.",
+      en: "Multi-LLM copilot that queries business data through read-only tools and signed requests.",
+    },
+    role: {
+      es: "Arquitecta y única desarrolladora de susana_chat y laravel-signed-tool-connector.",
+      en: "Architect and sole developer of susana_chat and laravel-signed-tool-connector.",
+    },
+    year: "2025–2026",
+    status: {
+      es: "En producción · Núcleo privado, SDK público",
+      en: "In production · Private core, public SDK",
+    },
+    stack: [
+      "PHP (SDK 7.2+)",
+      "Laravel",
+      "Multi-LLM",
+      "Streaming",
+      "HMAC-SHA256",
+      "Automated Tests",
+    ],
+    problem: {
+      es: "Las consultas operativas y las recomendaciones de productos requerían SQL o acceso directo a las bases de datos de los clientes.",
+      en: "Operational queries and product recommendations required SQL or direct access to client databases.",
+    },
+    solution: {
+      es: "Copiloto con una interfaz LlmClient común para Gemini, Anthropic y OpenAI, y fallback seguro en streaming. Un paquete Laravel lo conecta a cada aplicación con herramientas de solo lectura y firma HMAC-SHA256 (ventana de ±60 s y nonce de un solo uso), compatible desde PHP 7.2.",
+      en: "A copilot with a common LlmClient interface for Gemini, Anthropic, and OpenAI, and safe streaming fallback. A Laravel package connects it to each application through read-only tools and HMAC-SHA256 signatures (±60 s window and single-use nonce), compatible with PHP 7.2 and up.",
+    },
+    results: [
+      {
+        es: "En producción, incluida la recomendación de productos por comuna en una tienda online.",
+        en: "In production, including product recommendations by comuna (municipality) in an online store.",
+      },
+      {
+        es: "Unas 300 pruebas automatizadas entre ambos repositorios.",
+        en: "Around 300 automated tests across both repositories.",
+      },
+    ],
+    links: [
+      {
+        label: "laravel-signed-tool-connector (GitHub)",
+        href: "https://github.com/Fabioro1993/laravel-signed-tool-connector",
+      },
+    ],
   },
   {
-    slug: "caso-4",
-    title: { es: "[Caso de estudio 4]", en: "[Case study 4]" },
-    summary: { es: "[Resumen en una frase]", en: "[One-sentence summary]" },
-    role: { es: "[Tu rol]", en: "[Your role]" },
-    year: "[Año]",
-    stack: ["[Tech 1]", "[Tech 2]"],
-    problem: { es: "[El problema]", en: "[The problem]" },
-    solution: { es: "[La solución]", en: "[The solution]" },
-    results: [{ es: "[Resultado medible]", en: "[Measurable result]" }],
+    slug: "legal-services",
+    domain: aiSecurity,
+    title: { es: "Legal Services", en: "Legal Services" },
+    summary: {
+      es: "Alta automática de clientes, contratos y casos a partir del pago, con auditoría y protección ante duplicados.",
+      en: "Automatic client, contract, and case creation from payment, with auditing and duplicate protection.",
+    },
+    role: {
+      es: "Desarrolladora Full-Stack incorporada a un equipo existente. Trabajé en pagos y casos, asignación por materia, oficina y carga, formulario público, checklist, auditoría, 2FA, conciliación y facturación electrónica.",
+      en: "Full-Stack Developer who joined an existing team. I worked on payments and cases, assignment by practice area, office, and workload, the public form, checklists, auditing, 2FA, reconciliation, and electronic invoicing.",
+    },
+    year: "2025–2026",
+    status: {
+      es: "En producción · Repositorio privado",
+      en: "In production · Private repository",
+    },
+    stack: [
+      "Laravel",
+      "Laravel Auditing",
+      "WooCommerce Webhooks",
+      "Webpay Plus REST API",
+      "2FA",
+      "RUT Pseudonymization",
+      "Automated Tests",
+    ],
+    problem: {
+      es: "Tras cada pago, los clientes, contratos y casos se creaban a mano, con auditoría limitada y riesgo de duplicados por reintentos de webhooks.",
+      en: "After each payment, clients, contracts, and cases were created by hand, with limited auditing and a risk of duplicates from webhook retries.",
+    },
+    solution: {
+      es: "Webhook de WooCommerce idempotente (huella SHA-256, restricciones únicas y persistencia parcial reintentable), Webpay Plus REST con conversión de UF a CLP, ampliación de Laravel Auditing con 24 meses de retención, 2FA y seudonimización de RUT.",
+      en: "An idempotent WooCommerce webhook (SHA-256 fingerprint, unique constraints, and retryable partial persistence), Webpay Plus REST with UF-to-CLP conversion, extended Laravel Auditing with 24-month retention, 2FA, and pseudonymization of RUTs (Chilean tax IDs).",
+    },
+    results: [
+      {
+        es: "En producción, con el flujo de pago a cliente, contrato, casos y abogado automatizado.",
+        en: "In production, with the flow from payment to client, contract, cases, and lawyer automated.",
+      },
+      {
+        es: "Pruebas de duplicados y de payloads incompletos.",
+        en: "Tests covering duplicates and incomplete payloads.",
+      },
+    ],
   },
   {
-    slug: "caso-5",
-    title: { es: "[Caso de estudio 5]", en: "[Case study 5]" },
-    summary: { es: "[Resumen en una frase]", en: "[One-sentence summary]" },
-    role: { es: "[Tu rol]", en: "[Your role]" },
-    year: "[Año]",
-    stack: ["[Tech 1]", "[Tech 2]"],
-    problem: { es: "[El problema]", en: "[The problem]" },
-    solution: { es: "[La solución]", en: "[The solution]" },
-    results: [{ es: "[Resultado medible]", en: "[Measurable result]" }],
+    slug: "clinical-simulation-records",
+    domain: healthtechMultitenant,
+    title: {
+      es: "Clinical Simulation Records",
+      en: "Clinical Simulation Records",
+    },
+    summary: {
+      es: "Registro y evaluación de prácticas con pacientes simulados, con una base de datos por institución.",
+      en: "Recording and assessment of simulated-patient practice, with one database per institution.",
+    },
+    role: {
+      es: "Desarrolladora Full-Stack, una de los 2 desarrolladores principales. Hice la base multi-tenant, 2FA por correo, RBAC, CSV, auditoría, rúbricas, UI, pruebas con Testcontainers y Vitest, y 13 pruebas E2E en Playwright. El otro desarrollador principal lideró ficha clínica, odontograma y sesiones.",
+      en: "Full-Stack Developer, one of 2 main developers. I built the multi-tenant foundation, email 2FA, RBAC, CSV, auditing, rubrics, UI, Testcontainers and Vitest tests, and 13 Playwright E2E tests. The other main developer led the clinical record, dental chart, and sessions.",
+    },
+    year: "2026",
+    status: {
+      es: "Demo técnica de licitación, sin producción ni piloto · Repositorio privado",
+      en: "Technical demo for a tender, no production or pilot use · Private repository",
+    },
+    stack: [
+      "Java 25",
+      "Spring Boot 4",
+      "MySQL",
+      "Flyway",
+      "React 19",
+      "TypeScript 6",
+      "Testcontainers",
+      "Vitest",
+      "Playwright",
+      "Google Cloud Run",
+    ],
+    problem: {
+      es: "Las prácticas con pacientes simulados en Odontología y Salud debían registrarse, supervisarse y evaluarse con aislamiento estricto entre instituciones.",
+      en: "Simulated-patient practice in dentistry and health programs had to be recorded, supervised, and assessed with strict isolation between institutions.",
+    },
+    solution: {
+      es: "Arquitectura database-per-tenant en MySQL con Flyway (más de 30 migraciones y triggers que hacen inmutable la auditoría). El tenant se resuelve por subdominio, con bloqueo por tenant, y si la resolución falla no se recurre a la base central.",
+      en: "A database-per-tenant architecture on MySQL with Flyway (30+ migrations and triggers that keep the audit log immutable). The tenant is resolved by subdomain, with per-tenant blocking, and a failed resolution never falls back to the central database.",
+    },
+    results: [
+      {
+        es: "Demo técnica de licitación en diciembre de 2026.",
+        en: "Technical demo for a tender in December 2026.",
+      },
+      {
+        es: "Unas 1.290 pruebas de backend, escritas por el equipo.",
+        en: "Around 1,290 backend tests, written by the team.",
+      },
+      {
+        es: "Deploy automático a Cloud Run con gates.",
+        en: "Automated, gated deployment to Cloud Run.",
+      },
+    ],
   },
   {
-    slug: "caso-6",
-    title: { es: "[Caso de estudio 6]", en: "[Case study 6]" },
-    summary: { es: "[Resumen en una frase]", en: "[One-sentence summary]" },
-    role: { es: "[Tu rol]", en: "[Your role]" },
-    year: "[Año]",
-    stack: ["[Tech 1]", "[Tech 2]"],
-    problem: { es: "[El problema]", en: "[The problem]" },
-    solution: { es: "[La solución]", en: "[The solution]" },
-    results: [{ es: "[Resultado medible]", en: "[Measurable result]" }],
+    slug: "medical-appointment-system",
+    domain: healthtechMultitenant,
+    title: {
+      es: "Medical Appointment System",
+      en: "Medical Appointment System",
+    },
+    summary: {
+      es: "Agenda médica y reserva en línea con acceso a fichas condicionado a la relación asistencial.",
+      en: "Medical scheduling and online booking, with record access tied to the care relationship.",
+    },
+    role: {
+      es: "Única desarrolladora Full-Stack, sobre prototipos y especificaciones entregadas. Trabajé con apoyo de un agente de IA y tomé las decisiones finales.",
+      en: "Sole Full-Stack Developer, working from provided prototypes and specifications. I worked with the support of an AI agent and made the final decisions.",
+    },
+    year: "2026",
+    status: {
+      es: "Demo / preproducción · Repositorio privado",
+      en: "Demo / pre-production · Private repository",
+    },
+    stack: [
+      "PHP 8.3",
+      "Laravel 13",
+      "Backpack 7",
+      "MySQL 8",
+      "Pest 4",
+      "Playwright",
+    ],
+    problem: {
+      es: "Había que reemplazar un sistema clínico heredado en el que todo el personal podía leer cualquier ficha y existía riesgo de solapamiento de citas.",
+      en: "A legacy clinical system had to be replaced: all staff could read any patient record, and appointments could overlap.",
+    },
+    solution: {
+      es: "Agenda, reserva en línea, solicitudes ARCO (derechos sobre datos personales) sin cuenta, cifrado de narrativas clínicas, auditoría de lecturas y bloqueo con revalidación para evitar choques de citas. El acceso a fichas depende de la relación asistencial, sin excepción para superadministradores.",
+      en: "Scheduling, online booking, ARCO (personal data rights) requests without an account, encrypted clinical narratives, read auditing, and locking with revalidation to prevent appointment conflicts. Record access depends on the care relationship, with no superadmin bypass.",
+    },
+    results: [
+      {
+        es: "236 pruebas aprobadas al 19 de octubre de 2026, 5 de ellas en navegador.",
+        en: "236 tests passing as of October 19, 2026, 5 of them in the browser.",
+      },
+      {
+        es: "Pendiente: migración de datos heredados y filtros avanzados de Backpack PRO.",
+        en: "Still pending: legacy data migration and advanced Backpack PRO filters.",
+      },
+    ],
   },
 ];
 
