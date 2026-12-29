@@ -4,6 +4,7 @@ import { LocaleProvider } from "@/components/LocaleProvider";
 import { Navbar } from "@/components/Navbar";
 import { profile } from "@/data/profile";
 import { ogImage, siteUrl } from "@/data/site";
+import { DEFAULT_THEME, themeScript } from "@/data/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -41,8 +42,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
+      data-theme={DEFAULT_THEME}
+      // themeScript puede cambiar data-theme antes de hidratar.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <LocaleProvider>
           <Navbar />

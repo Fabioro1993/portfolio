@@ -1,29 +1,111 @@
 @import "tailwindcss";
 
+/* dark: responde al botón del menú, no al modo del sistema. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Paleta cálida inspirada en la identidad de Susana: crema, naranja, carbón y verde. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #fdf8f0; /* Fondo */
+  --surface: #ffffff; /* Tarjetas */
+  --surface-muted: #f5eee5; /* Chips, fondos secundarios */
+  --border: #e6dccf; /* Bordes finos */
+  --foreground: #25282d; /* Texto principal */
+  --foreground-muted: #5f5850; /* Texto secundario */
+  --accent: #b34708; /* Enlaces y botones (contraste AA) */
+  --accent-soft: #fcead9; /* Fondos activos y brillos */
+  --brand: #d95b12; /* Naranja de marca, solo para texto grande */
+  --domain-operations: #0b6aa3;
+  --domain-ai: #b34708;
+  --domain-health: #2d6a4f;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1a1714;
+  --surface: #231f1b;
+  --surface-muted: #302a25;
+  --border: #3d352e;
+  --foreground: #faf7f2;
+  --foreground-muted: #b8ada1;
+  --accent: #f08a48;
+  --accent-soft: #3a271a;
+  --brand: #f08a48;
+  --domain-operations: #6bbcec;
+  --domain-ai: #f08a48;
+  --domain-health: #62c79c;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
   --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-brand: var(--brand);
+  --color-domain: var(--domain);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 /* En base, para que las utilidades de Tailwind puedan ajustarlo. */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--foreground);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+}
+
+/* Cada dominio define --domain; se usa con text-domain, bg-domain, etc. */
+[data-domain="operations-integrations"] {
+  --domain: var(--domain-operations);
+}
+[data-domain="ai-security"] {
+  --domain: var(--domain-ai);
+}
+[data-domain="healthtech-multitenant"] {
+  --domain: var(--domain-health);
+}
+
+/* Brillo suave detrás de la portada. */
+.hero-glow {
+  background:
+    radial-gradient(40rem 26rem at 85% 10%, var(--accent-soft), transparent 70%),
+    radial-gradient(
+      32rem 22rem at 5% 0%,
+      color-mix(in srgb, var(--domain-health) 9%, transparent),
+      transparent 70%
+    );
+}
+
+/* Paquetes que recorren el diagrama de la portada. */
+.flow-down,
+.flow-up {
+  animation: flow-down 2.8s ease-in-out infinite;
+}
+.flow-up {
+  animation-name: flow-up;
+  animation-delay: 1.4s;
+  opacity: 0;
+}
+@keyframes flow-down {
+  0% { transform: translateY(0); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { transform: translateY(var(--flow-distance)); opacity: 0; }
+}
+@keyframes flow-up {
+  0% { transform: translateY(0); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { transform: translateY(calc(var(--flow-distance) * -1)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-down,
+  .flow-up {
+    animation: none;
+    opacity: 0;
   }
 }
 

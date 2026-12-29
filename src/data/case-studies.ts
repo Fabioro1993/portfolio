@@ -13,7 +13,10 @@ const aiSecurity: Domain = {
 };
 const healthtechMultitenant: Domain = {
   id: "healthtech-multitenant",
-  label: { es: "Salud y Multi-Tenant", en: "HealthTech & Multi-Tenant" },
+  label: {
+    es: "Institutos, Salud y Multi-Tenant",
+    en: "Institutes, HealthTech & Multi-Tenant",
+  },
 };
 
 /** Orden de los botones del filtro en la portada. */
@@ -26,7 +29,6 @@ export const domains: Domain[] = [
 const sdkRepoUrl =
   "https://github.com/Fabioro1993/laravel-signed-tool-connector";
 
-// El orden del arreglo es el orden de la grilla en la home.
 export const caseStudies: CaseStudy[] = [
   {
     slug: "energy",
@@ -36,6 +38,14 @@ export const caseStudies: CaseStudy[] = [
       es: "Vista unificada por rol de los datos operativos de centrales eléctricas en Chile.",
       en: "A unified, role-based view of operational data from power plants in Chile.",
     },
+    highlight: {
+      value: { es: "~14 h", en: "~14 h" },
+      label: {
+        es: "de trabajo manual ahorradas por semana (estimado)",
+        en: "of manual work saved per week (estimated)",
+      },
+    },
+    featured: true,
     role: {
       es: "Desarrolladora Full-Stack en un equipo de 4. Responsable de principio a fin de barras, barras CEN, bitácora digital e instrucciones CDC, con foco adicional en centrales, carga intradiaria, RBAC, Pest y Cypress.",
       en: "Full-Stack Developer on a team of 4. End-to-end owner of busbars, CEN busbars, the digital logbook, and CDC instructions, with additional focus on power plants, intraday loading, RBAC, Pest, and Cypress.",
@@ -93,6 +103,13 @@ export const caseStudies: CaseStudy[] = [
       es: "Plataforma interna para arriendo, venta y reparación de equipos de radiocomunicación, integrada con Softland ERP.",
       en: "Internal platform for renting, selling, and repairing radio communication equipment, integrated with Softland ERP.",
     },
+    highlight: {
+      value: { es: "Solicitud → factura", en: "Request → invoice" },
+      label: {
+        es: "con trazabilidad completa, en producción",
+        en: "fully traceable, in production",
+      },
+    },
     role: {
       es: "Desarrolladora Full-Stack desde noviembre de 2024. Autora principal del cálculo de arriendo, los flujos de requerimientos y aprobaciones, inventario, reportes/CLI y pruebas.",
       en: "Full-Stack Developer since November 2024. Main author of the rental calculation, request and approval flows, inventory, reports/CLI, and tests.",
@@ -124,8 +141,8 @@ export const caseStudies: CaseStudy[] = [
         en: "In production, with traceability from the initial request to the Softland invoice.",
       },
       {
-        es: "Contribución propia de unos 780 commits.",
-        en: "Personal contribution of around 780 commits.",
+        es: "Prorrateo de arriendos en UF y CLP calculado automáticamente por días facturables.",
+        en: "Rental proration in UF and CLP calculated automatically by billable days.",
       },
     ],
     diagram: {
@@ -149,6 +166,21 @@ export const caseStudies: CaseStudy[] = [
       es: "Copiloto multi-LLM que consulta datos de negocio con herramientas de solo lectura y peticiones firmadas.",
       en: "Multi-LLM copilot that queries business data through read-only tools and signed requests.",
     },
+    highlight: {
+      value: { es: "~300", en: "~300" },
+      label: {
+        es: "pruebas automatizadas entre el núcleo y el SDK",
+        en: "automated tests across the core and the SDK",
+      },
+    },
+    illustration: {
+      src: "/images/susana-portrait.webp",
+      alt: {
+        es: "Ilustración de Susana, una gatita calicó con una placa con su nombre",
+        en: "Illustration of Susana, a calico cat wearing a name tag",
+      },
+    },
+    featured: true,
     role: {
       es: "Arquitecta y única desarrolladora de susana_chat y laravel-signed-tool-connector.",
       en: "Architect and sole developer of susana_chat and laravel-signed-tool-connector.",
@@ -212,6 +244,13 @@ export const caseStudies: CaseStudy[] = [
       es: "Alta automática de clientes, contratos y casos a partir del pago, con auditoría y protección ante duplicados.",
       en: "Automatic client, contract, and case creation from payment, with auditing and duplicate protection.",
     },
+    highlight: {
+      value: { es: "Pago → caso", en: "Payment → case" },
+      label: {
+        es: "automatizado y sin duplicados, en producción",
+        en: "automated without duplicates, in production",
+      },
+    },
     role: {
       es: "Desarrolladora Full-Stack incorporada a un equipo existente. Trabajé en pagos y casos, asignación por materia, oficina y carga, formulario público, checklist, auditoría, 2FA, conciliación y facturación electrónica.",
       en: "Full-Stack Developer who joined an existing team. I worked on payments and cases, assignment by practice area, office, and workload, the public form, checklists, auditing, 2FA, reconciliation, and electronic invoicing.",
@@ -272,6 +311,13 @@ export const caseStudies: CaseStudy[] = [
       es: "Registro y evaluación de prácticas clínicas con pacientes simulados, con una base de datos separada para cada institución de salud.",
       en: "Recording and assessment of clinical training sessions with simulated patients, with a separate database for each health institution.",
     },
+    highlight: {
+      value: { es: "~1.290", en: "~1,290" },
+      label: {
+        es: "pruebas de backend del equipo · demo técnica",
+        en: "backend tests by the team · technical demo",
+      },
+    },
     role: {
       es: "Desarrolladora Full-Stack en equipo. Hice la base multi-tenant, 2FA por correo, RBAC, CSV, auditoría, rúbricas, UI, pruebas con Testcontainers y Vitest, y 13 pruebas E2E en Playwright.",
       en: "Full-Stack Developer on a team. I built the multi-tenant foundation, email 2FA, RBAC, CSV, auditing, rubrics, UI, Testcontainers and Vitest tests, and 13 Playwright E2E tests.",
@@ -330,7 +376,11 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "medical-appointment-system",
-    domain: healthtechMultitenant,
+    // Mismo dominio (filtro y color), pero este caso no es para institutos.
+    domain: {
+      ...healthtechMultitenant,
+      label: { es: "Salud y Multi-Tenant", en: "HealthTech & Multi-Tenant" },
+    },
     title: {
       es: "Medical Appointment System",
       en: "Medical Appointment System",
@@ -338,6 +388,13 @@ export const caseStudies: CaseStudy[] = [
     summary: {
       es: "Agenda médica y reserva en línea con acceso a fichas condicionado a la relación asistencial.",
       en: "Medical scheduling and online booking, with record access tied to the care relationship.",
+    },
+    highlight: {
+      value: { es: "236", en: "236" },
+      label: {
+        es: "pruebas aprobadas · preproducción",
+        en: "tests passing · pre-production",
+      },
     },
     role: {
       es: "Única desarrolladora Full-Stack. Creé los prototipos y las especificaciones, desarrollé el sistema con apoyo de un agente de IA y tomé las decisiones finales.",
@@ -384,6 +441,19 @@ export const caseStudies: CaseStudy[] = [
     },
   },
 ];
+
+/** Orden de la portada: destacados primero; sort es estable y conserva el orden del arreglo. */
+export const orderedCaseStudies = [...caseStudies].sort(
+  (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
+);
+
+/** Caso que sigue en el orden de la portada; tras el último vuelve al primero. */
+export function getNextCaseStudy(slug: string): CaseStudy {
+  const index = orderedCaseStudies.findIndex(
+    (caseStudy) => caseStudy.slug === slug,
+  );
+  return orderedCaseStudies[(index + 1) % orderedCaseStudies.length];
+}
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((caseStudy) => caseStudy.slug === slug);
