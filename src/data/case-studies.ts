@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "energy",
     domain: operationsIntegrations,
-    title: { es: "Energy", en: "Energy" },
+    title: { es: "Energía", en: "Energy" },
     summary: {
       es: "Vista unificada por rol de los datos operativos de centrales eléctricas en Chile.",
       en: "A unified, role-based view of operational data from power plants in Chile.",
@@ -98,7 +98,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "orders-backoffice",
     domain: operationsIntegrations,
-    title: { es: "Orders Backoffice", en: "Orders Backoffice" },
+    title: { es: "Backoffice de Órdenes", en: "Orders Backoffice" },
     summary: {
       es: "Plataforma interna para arriendo, venta y reparación de equipos de radiocomunicación, integrada con Softland ERP.",
       en: "Internal platform for renting, selling, and repairing radio communication equipment, integrated with Softland ERP.",
@@ -239,7 +239,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "legal-services",
     domain: aiSecurity,
-    title: { es: "Legal Services", en: "Legal Services" },
+    title: { es: "Servicios Legales", en: "Legal Services" },
     summary: {
       es: "Alta automática de clientes, contratos y casos a partir del pago, con auditoría y protección ante duplicados.",
       en: "Automatic client, contract, and case creation from payment, with auditing and duplicate protection.",
@@ -304,7 +304,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "clinical-simulation-records",
     domain: healthtechMultitenant,
     title: {
-      es: "Clinical Simulation Records",
+      es: "Fichas Clínicas de Simulación",
       en: "Clinical Simulation Records",
     },
     summary: {
@@ -382,7 +382,7 @@ export const caseStudies: CaseStudy[] = [
       label: { es: "Salud y Multi-Tenant", en: "HealthTech & Multi-Tenant" },
     },
     title: {
-      es: "Medical Appointment System",
+      es: "Sistema de Citas Médicas",
       en: "Medical Appointment System",
     },
     summary: {

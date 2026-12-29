@@ -19,14 +19,14 @@ export const profile: Profile = {
       en: "auditable AI workflows.",
     },
     intro: {
-      es: "Más de 8 años construyendo APIs, interfaces en React/TypeScript y automatización en producción con Laravel, Java/Spring Boot y MySQL.",
-      en: "8+ years building APIs, React/TypeScript interfaces, and production automation across Laravel, Java/Spring Boot, and MySQL.",
+      es: "10 años construyendo APIs, interfaces en React/TypeScript y automatización en producción con Laravel, Java/Spring Boot y MySQL.",
+      en: "10 years building APIs, React/TypeScript interfaces, and production automation across Laravel, Java/Spring Boot, and MySQL.",
     },
   },
   cvHref,
   metrics: [
     {
-      value: { es: "8+", en: "8+" },
+      value: { es: "10", en: "10" },
       label: { es: "años de experiencia", en: "years of experience" },
     },
     {
@@ -105,12 +105,12 @@ export const profile: Profile = {
   ],
   about: [
     {
-      es: "Soy ingeniera de sistemas con un magíster en Informática Gerencial. Desde 2022 trabajo en remoto en TWGroup, donde combino el desarrollo full-stack con el liderazgo técnico de proyectos.",
-      en: "I am a systems engineer with a master's degree in Management Informatics. Since 2022 I have worked remotely at TWGroup, combining full-stack development with technical project leadership.",
+      es: "Soy ingeniera de sistemas, con un magíster en Informática Gerencial, y desarrollo aplicaciones web desde 2016. Empecé con sistemas internos y de inventario, seguí con pagos en línea y hoy construyo plataformas SaaS y productos con IA para sectores como energía, salud y educación.",
+      en: "I am a systems engineer with a master's degree in Management Informatics, and I have been building web applications since 2016. I started with internal and inventory systems, moved on to online payments, and today I build SaaS platforms and AI products for sectors such as energy, health, and education.",
     },
     {
-      es: "Trabajo tanto en el backend como en el frontend y en la conversación con el cliente: levanto requerimientos, modelo los datos, estimo, desarrollo y reviso código. Eso me permite decidir pensando en el producto y no solo en la implementación.",
-      en: "I work across the backend, the frontend, and the conversation with the client: I gather requirements, model data, estimate, build, and review code. That lets me make decisions with the product in mind, not just the implementation.",
+      es: "Participo en el proyecto completo: converso con el cliente, levanto requerimientos, modelo los datos, desarrollo backend y frontend, y reviso código. También asumo el liderazgo técnico de los proyectos. Conocer todo el recorrido me ayuda a decidir pensando en el producto y no solo en la implementación.",
+      en: "I take part in the whole project: I talk with the client, gather requirements, model the data, build the backend and frontend, and review code. I also take on technical leadership. Knowing the full path helps me make decisions with the product in mind, not just the implementation.",
     },
   ],
   education: [
