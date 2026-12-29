@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { T } from "@/components/LocaleProvider";
+import { LocalizedDocumentTitle } from "@/components/LocalizedDocumentTitle";
 import { OutboundLink } from "@/components/OutboundLink";
 import { ProjectIllustration } from "@/components/ProjectIllustration";
 import { ProjectPreview } from "@/components/ProjectPreview";
@@ -56,6 +57,7 @@ async function CaseStudyDetail({ params }: Pick<Props, "params">) {
 
   return (
     <article data-domain={caseStudy.domain.id} className="mt-8 space-y-12">
+      <LocalizedDocumentTitle title={caseStudy.title} />
       <header>
         <div className="flex flex-col-reverse items-start justify-between gap-6 sm:flex-row">
           <div>
