@@ -1,7 +1,7 @@
 import type { Profile } from "@/types/portfolio";
 
 // El archivo está en public/ con este mismo nombre.
-const cvHref = "/CV%20-%20Fabiana%20Orozco%20FullStack-v4.pdf";
+const cvHref = "/CV%20-%20Fabiana%20Orozco%20FullStack.pdf";
 
 export const profile: Profile = {
   name: "Fabiana Orozco",
